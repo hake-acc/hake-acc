@@ -4203,5 +4203,295 @@ html[data-astro-transition="zoom-out"]::view-transition-new(main-content) {
   to { transform: scale(1); opacity: 1; }
 }
 
+/* ====================================================
+   HAKE IMPACT SECTION (Between Services & Case Studies)
+   ==================================================== */
+.hake-section.hake-impact {
+  padding: 40px 48px;
+  font-family: var(--font-body);
+}
+
+.impact-panel {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: 285px;
+  display: flex;
+  align-items: center;
+  padding: 42px 4%;
+  gap: 35px;
+  border: 1px solid #c5dcff;
+  border-radius: 30px;
+  background:
+    radial-gradient(ellipse at 100% 85%, rgba(65, 145, 255, 0.20), transparent 36%),
+    radial-gradient(ellipse at 75% 0%, rgba(100, 165, 255, 0.14), transparent 40%),
+    linear-gradient(120deg, #f9fcff, #edf5ff);
+  box-shadow: 0 15px 40px rgba(30, 110, 210, 0.08);
+}
+
+.impact-panel::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  width: 600px;
+  height: 600px;
+  right: -120px;
+  top: -430px;
+  border: 1px solid rgba(75, 145, 255, 0.12);
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 35px rgba(75, 145, 255, 0.025),
+    0 0 0 75px rgba(75, 145, 255, 0.025),
+    0 0 0 115px rgba(75, 145, 255, 0.02);
+}
+
+.impact-panel::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  width: 380px;
+  height: 380px;
+  left: 27%;
+  bottom: -310px;
+  border-radius: 50%;
+  background: rgba(67, 143, 255, 0.09);
+}
+
+.impact-copy {
+  flex: 1.15;
+  min-width: 0;
+}
+
+.impact-copy h2 {
+  margin: 0 0 22px;
+  font-family: var(--font-heading);
+  color: var(--text-main);
+  font-size: clamp(27px, 3.2vw, 43px);
+  line-height: 1.12;
+  font-weight: 800;
+  letter-spacing: -1.8px;
+}
+
+.blue-word {
+  position: relative;
+  display: inline-block;
+  color: #0869ed;
+}
+
+.blue-word::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -9px;
+  height: 7px;
+  border-top: 3px solid #1675ff;
+  border-radius: 50%;
+  transform: rotate(-2deg);
+}
+
+.impact-copy p {
+  color: var(--text-muted);
+  font-size: 15px;
+  line-height: 1.65;
+  margin: 22px 0 0;
+}
+
+.impact-spark {
+  color: #0877ed;
+  font-size: 37px;
+  font-weight: 900;
+  transform: rotate(25deg);
+  flex-shrink: 0;
+  user-select: none;
+}
+
+.impact-separator {
+  width: 1px;
+  align-self: stretch;
+  max-height: 175px;
+  background: #b9d5ff;
+  flex-shrink: 0;
+}
+
+.impact-metrics {
+  flex: 1.6;
+  min-width: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: center;
+}
+
+.metric {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  text-align: center;
+  padding: 0 12px;
+  gap: 9px;
+}
+
+.metric + .metric {
+  border-left: 1px solid #b9d5ff;
+}
+
+.metric-icon {
+  width: 72px;
+  height: 72px;
+  display: grid;
+  place-items: center;
+  border-radius: 23px;
+  color: #0767ed;
+  background: linear-gradient(145deg, #dfedff, #f2f7ff);
+  box-shadow: 0 8px 22px rgba(0, 100, 230, 0.07);
+}
+
+.metric-icon svg {
+  width: 39px;
+  height: 39px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.metric strong {
+  font-family: var(--font-heading);
+  color: var(--text-main);
+  font-size: clamp(30px, 3.8vw, 48px);
+  line-height: 1;
+  font-weight: 850;
+  letter-spacing: -2px;
+}
+
+.metric span:last-child {
+  color: var(--text-muted);
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+/* Dark Theme Adaptation for Hake Impact */
+body.hake-theme-dark .impact-panel,
+html.dark-theme body .impact-panel {
+  border-color: rgba(56, 189, 248, 0.25);
+  background:
+    radial-gradient(ellipse at 100% 85%, rgba(56, 189, 248, 0.14), transparent 38%),
+    radial-gradient(ellipse at 75% 0%, rgba(0, 85, 238, 0.16), transparent 42%),
+    linear-gradient(120deg, #252830, #1f2229);
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.32);
+}
+
+body.hake-theme-dark .blue-word,
+html.dark-theme body .blue-word,
+body.hake-theme-dark .impact-spark,
+html.dark-theme body .impact-spark {
+  color: var(--accent-blue);
+}
+
+body.hake-theme-dark .blue-word::after,
+html.dark-theme body .blue-word::after {
+  border-top-color: var(--accent-blue);
+}
+
+body.hake-theme-dark .impact-separator,
+html.dark-theme body .impact-separator {
+  background: rgba(56, 189, 248, 0.22);
+}
+
+body.hake-theme-dark .metric + .metric,
+html.dark-theme body .metric + .metric {
+  border-left-color: rgba(56, 189, 248, 0.22);
+}
+
+body.hake-theme-dark .metric-icon,
+html.dark-theme body .metric-icon {
+  color: var(--accent-blue);
+  background: linear-gradient(145deg, rgba(56, 189, 248, 0.16), rgba(0, 85, 238, 0.10));
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.25);
+}
+
+@media (max-width: 1024px) {
+  .hake-section.hake-impact {
+    padding: 36px 28px;
+  }
+
+  .impact-panel {
+    padding: 34px 28px;
+    gap: 24px;
+  }
+
+  .metric span:last-child {
+    white-space: normal;
+  }
+}
+
+@media (max-width: 760px) {
+  .hake-section.hake-impact {
+    padding: 25px 16px;
+  }
+
+  .impact-panel {
+    flex-direction: column;
+    align-items: stretch;
+    min-height: auto;
+    padding: 27px 21px;
+    gap: 25px;
+    border-radius: 23px;
+  }
+
+  .impact-copy h2 {
+    font-size: 29px;
+  }
+
+  .impact-copy p {
+    font-size: 13px;
+  }
+
+  .desktop-only {
+    display: none;
+  }
+
+  .impact-spark {
+    display: none;
+  }
+
+  .impact-separator {
+    width: 100%;
+    height: 1px;
+    max-height: none;
+  }
+
+  .impact-metrics {
+    width: 100%;
+  }
+
+  .metric {
+    padding: 0 5px;
+    gap: 10px;
+  }
+
+  .metric-icon {
+    width: 49px;
+    height: 49px;
+    border-radius: 15px;
+  }
+
+  .metric-icon svg {
+    width: 27px;
+    height: 27px;
+  }
+
+  .metric strong {
+    font-size: 27px;
+  }
+
+  .metric span:last-child {
+    font-size: 10px;
+    white-space: normal;
+  }
+}
+
 
 
