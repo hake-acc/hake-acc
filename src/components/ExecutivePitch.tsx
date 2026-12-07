@@ -23,6 +23,7 @@ const clientChannels = [
   { name: "Cappy Mc (CappuXD)", url: "https://youtube.com/@cappy-mc?si=OejN4xeqeLOyf4xl", tag: "Multi-Channel" },
   { name: "Arpan GamzO", url: "https://youtube.com/@arpangamzo_official?si=xtwSqSXOWGjZKe9B", tag: "Gaming & Community" },
   { name: "Avneesh Gamer", url: "https://youtube.com/@avneeshgaming?si=A7pBBA-y4xTD8Op1", tag: "6.49K Subs • Minecraft & Pojav" },
+  { name: "Anant Gamerz", url: "https://youtube.com/@anantgamerz01?si=PmwptQEr8gjL43YA", tag: "11.4K Subs • Minecraft, Mods & PvP" },
 ];
 
 export default function ExecutivePitch() {

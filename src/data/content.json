@@ -225,6 +225,27 @@
       "discordUrl": "https://discord.gg",
       "featured": true,
       "color": "#10b981"
+    },
+    {
+      "id": "anant-gamerz",
+      "title": "Minecraft Tutorials, Mods & PvP",
+      "channelName": "Anant Gamerz",
+      "subscribers": "11.4K",
+      "avgViews": "10,000 - 65,000",
+      "ctrGain": "+150% CTR Lift",
+      "videoCount": "300 videos",
+      "discordMembers": "8,000",
+      "viewsGraph": [6, 14, 24, 38, 52, 68, 84],
+      "graphLabels": ["M1", "M2", "M3", "M4", "M5", "M6", "Current"],
+      "description": "Minecraft gaming videos, tutorials, mods, launchers, and PvP community operations.",
+      "longDescription": "Structured mod & launcher resource forums, PvP event role systems, and automated upload alerts for 300+ Minecraft videos.",
+      "metrics": "11.4K Subs • 300+ Videos",
+      "role": "Community Operations & Automation Lead",
+      "tech": ["Mod & Launcher Hub", "Upload Webhooks", "PvP Events", "Automated Moderation"],
+      "youtubeUrl": "https://youtube.com/@anantgamerz01?si=PmwptQEr8gjL43YA",
+      "discordUrl": "https://discord.gg",
+      "featured": true,
+      "color": "#38bdf8"
     }
   ],
   "skills": [
