@@ -474,22 +474,55 @@
     max-width: 500px;
   }
 
-  .hero-status-tag {
+  .hake-role-ribbon {
+    position: relative;
     display: inline-flex;
     align-items: center;
-    gap: 8px;
-    font-size: 13px;
-    font-weight: 600;
-    color: var(--accent-blue);
+    gap: 13px;
+    padding: 13px 35px 13px 18px;
     margin-bottom: 20px;
-    letter-spacing: 0.02em;
+    max-width: 100%;
+    color: #fff;
+    background: var(--accent-blue);
+    font-family: var(--font-heading);
+    font-size: 14px;
+    font-weight: 750;
+    letter-spacing: 1.8px;
+    white-space: nowrap;
+    clip-path: polygon(
+      0 8%,
+      94% 0,
+      100% 50%,
+      94% 100%,
+      0 92%
+    );
+    filter: drop-shadow(0 4px 3px rgba(0, 85, 238, 0.16));
   }
 
-  .status-indicator-dot {
+  .ribbon-dot {
     width: 8px;
     height: 8px;
-    background-color: var(--accent-blue);
     border-radius: 50%;
+    background: #fff;
+    flex-shrink: 0;
+  }
+
+  .hake-role-ribbon::after {
+    content: "";
+    position: absolute;
+    right: 8%;
+    top: 9%;
+    height: 82%;
+    width: 1px;
+    background: rgba(255, 255, 255, 0.25);
+  }
+
+  @media (max-width: 600px) {
+    .hake-role-ribbon {
+      font-size: 10px;
+      letter-spacing: 1px;
+      padding: 11px 27px 11px 14px;
+    }
   }
 
   .hero-main-title {
