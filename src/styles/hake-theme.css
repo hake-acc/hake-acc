@@ -1248,6 +1248,36 @@
     border-color: var(--border-strong);
   }
 
+  .about-stat-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 10px;
+  }
+
+  .about-stat-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    display: grid;
+    place-items: center;
+    color: var(--accent-blue);
+    background: linear-gradient(145deg, rgba(0, 85, 238, 0.10), rgba(56, 189, 248, 0.08));
+    border: 1px solid rgba(0, 85, 238, 0.14);
+    flex-shrink: 0;
+  }
+
+  .about-stat-icon svg {
+    width: 21px;
+    height: 21px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.9;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
   .about-stat-number {
     display: block;
     font-family: var(--font-heading);
@@ -1255,7 +1285,7 @@
     font-weight: 800;
     color: var(--accent-blue);
     line-height: 1;
-    margin-bottom: 6px;
+    margin-bottom: 0;
   }
 
   .about-stat-label {
