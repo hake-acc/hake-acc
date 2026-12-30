@@ -678,21 +678,41 @@
   .btn-secondary-action {
     display: inline-flex;
     align-items: center;
-    padding: 13px 26px;
-    background-color: var(--card-elevated);
-    color: var(--text-main);
-    border: 1px solid var(--border-line);
+    justify-content: center;
+    padding: 12px 26px;
+    border: 0;
+    border-radius: 14px;
     font-family: var(--font-heading);
     font-size: 15px;
     font-weight: 600;
     text-decoration: none;
-    border-radius: 14px;
-    transition: background-color 0.2s ease, border-color 0.2s ease;
+    color: #fff;
+    background-color: #1A1B1D;
+    background-image: radial-gradient(50% 115% at 50% -5%, rgba(255, 255, 255, 0.11) 0%, transparent 100%);
+    box-shadow:
+      inset 0 0px 10px 0px rgba(255, 255, 255, 0.14),
+      inset 0px 5px 10px 0px rgba(255, 255, 255, 0.11),
+      inset 0px 2px 5px 0px rgba(255, 255, 255, 0.4),
+      inset 0px 3px 20px 0px rgba(0, 0, 0, 0.25);
+    transition: all 150ms ease-in-out;
   }
 
   .btn-secondary-action:hover {
-    background-color: var(--border-line);
-    border-color: var(--border-strong);
+    background-color: #26282C;
+  }
+
+  .btn-secondary-action:active {
+    transform: scale(0.95);
+  }
+
+  body.hake-theme-dark .btn-secondary-action,
+  html.dark-theme body .btn-secondary-action {
+    background-color: rgba(255, 255, 255, 0.04);
+  }
+
+  body.hake-theme-dark .btn-secondary-action:hover,
+  html.dark-theme body .btn-secondary-action:hover {
+    background-color: rgba(255, 255, 255, 0.09);
   }
 
   .creators-proof-block {
@@ -3969,21 +3989,40 @@ body.hake-theme-dark .human-review-bubble {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 8px 16px;
-  border-radius: 10px;
+  padding: 9px 18px;
+  border: 0;
+  border-radius: 12px;
+  font-family: var(--font-heading);
   font-size: 13px;
   font-weight: 600;
-  background-color: var(--card-elevated);
-  border: 1px solid var(--border-line);
-  color: var(--text-main);
+  color: #fff;
   text-decoration: none;
-  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+  background-color: #1A1B1D;
+  background-image: radial-gradient(50% 115% at 50% -5%, rgba(255, 255, 255, 0.11) 0%, transparent 100%);
+  box-shadow:
+    inset 0 0px 10px 0px rgba(255, 255, 255, 0.14),
+    inset 0px 5px 10px 0px rgba(255, 255, 255, 0.11),
+    inset 0px 2px 5px 0px rgba(255, 255, 255, 0.4),
+    inset 0px 3px 20px 0px rgba(0, 0, 0, 0.25);
+  transition: all 150ms ease-in-out;
 }
 
 .case-channel-btn:hover {
-  background-color: var(--accent-blue);
-  color: #FFFFFF;
-  border-color: var(--accent-blue);
+  background-color: #26282C;
+}
+
+.case-channel-btn:active {
+  transform: scale(0.95);
+}
+
+body.hake-theme-dark .case-channel-btn,
+html.dark-theme body .case-channel-btn {
+  background-color: rgba(255, 255, 255, 0.04);
+}
+
+body.hake-theme-dark .case-channel-btn:hover,
+html.dark-theme body .case-channel-btn:hover {
+  background-color: rgba(255, 255, 255, 0.09);
 }
 
 /* ====================================================
