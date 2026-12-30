@@ -52,20 +52,8 @@
     />
   </div>
 
-  <!-- 5-State Dedicated Preloaded Video Track Stage -->
+  <!-- 5-State Dedicated Preloaded Video Track Stage (typing uses clean pose_typing.png) -->
   <div class="video-buffer-stage" id="videoBufferStage" aria-hidden="true">
-    <!-- State 1: Base Typing Loop -->
-    <video
-      id="vidTyping"
-      class="char-video-track is-active"
-      autoplay
-      muted
-      loop
-      playsinline
-      preload="auto"
-      src="/assets/character_states/clip_1_typing_loop.mp4"
-    ></video>
-
     <!-- State 2: Transition Typing to Wave -->
     <video
       id="vidTransWave"
@@ -208,8 +196,14 @@
     object-fit: contain;
     pointer-events: none;
     opacity: 0;
+    mix-blend-mode: multiply;
     transition: opacity 0.2s cubic-bezier(0.4, 0, 0.2, 1);
     will-change: opacity;
+  }
+
+  :global(.dark-theme) .char-video-track,
+  :global(body.hake-theme-dark) .char-video-track {
+    mix-blend-mode: normal;
   }
 
   .char-video-track.is-active {
