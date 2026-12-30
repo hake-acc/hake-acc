@@ -13,9 +13,9 @@ import '../styles/hake-theme.css';
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#1e1f22" />
     <link rel="canonical" href="https://hake-acc.vercel.app/" />
-    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
-    <link rel="icon" type="image/png" sizes="64x64" href="/favicon.png" />
-    <link rel="apple-touch-icon" sizes="256x256" href="/brand/logo.png" />
+    <link rel="icon" type="image/png" href="/favicon.png?v=2" />
+    <link rel="shortcut icon" href="/favicon.ico?v=2" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2" />
     <title>hake. | Discord Server Manager & Creator Services Coordinator</title>
     <meta name="description" content="Official portfolio of Hake. Discord server manager and creator services coordinator helping YouTubers and gaming communities with clean server architecture, bot automation, video editing coordination, and sponsorships." />
 
@@ -3663,6 +3663,8 @@ import '../styles/hake-theme.css';
     }
 
     .hero-left-content {
+      min-width: 0;
+      width: 100%;
       max-width: 100%;
       margin: 0 auto;
       text-align: center;
@@ -3775,12 +3777,12 @@ import '../styles/hake-theme.css';
     .hero-description {
       width: 100%;
       max-width: 100%;
-      padding: 0 6px;
+      padding: 0;
       margin: 0 auto 22px;
       font-size: 14px;
       line-height: 1.6;
       text-align: center;
-      text-wrap: balance;
+      text-wrap: pretty;
       overflow-wrap: break-word;
       box-sizing: border-box;
     }
