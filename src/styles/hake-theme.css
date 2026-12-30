@@ -3184,13 +3184,47 @@ body.hake-theme-dark .service-card-icon-box {
 }
 
 .service-tech-pill {
-  font-size: 12px;
-  font-weight: 500;
-  color: var(--text-muted);
-  background-color: var(--card-elevated);
-  padding: 4px 10px;
-  border-radius: 6px;
-  border: 1px solid var(--border-line);
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 16px 5px 10px;
+  border: 0;
+  background: var(--accent-blue);
+  color: #fff;
+  font-family: var(--font-heading);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  white-space: nowrap;
+  clip-path: polygon(
+    0 8%,
+    94% 0,
+    100% 50%,
+    94% 100%,
+    0 92%
+  );
+  filter: drop-shadow(0 2px 2px rgba(0, 85, 238, 0.14));
+}
+
+.service-tech-pill::before {
+  content: "";
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #fff;
+  flex-shrink: 0;
+}
+
+.service-tech-pill::after {
+  content: "";
+  position: absolute;
+  right: 8%;
+  top: 10%;
+  height: 80%;
+  width: 1px;
+  background: rgba(255, 255, 255, 0.25);
 }
 
 /* Process Roadmap */
@@ -3882,27 +3916,51 @@ body.hake-theme-dark .community-card-banner {
   margin-top: 4px;
 }
 
-.stat-chip-pill {
-  font-size: 11.5px;
-  font-weight: 600;
-  padding: 3px 8px;
-  border-radius: 6px;
-  background-color: var(--card-elevated);
-  border: 1px solid var(--border-line);
-  color: var(--text-main);
-}
-
+.stat-chip-pill,
 .rating-chip-pill {
-  font-size: 11px;
-  font-weight: 700;
-  padding: 3px 8px;
-  border-radius: 6px;
-  background-color: rgba(0, 102, 255, 0.08);
-  border: 1px solid rgba(0, 102, 255, 0.2);
-  color: var(--accent-blue);
+  position: relative;
   display: inline-flex;
   align-items: center;
-  gap: 4px;
+  gap: 5px;
+  padding: 4px 14px 4px 9px;
+  border: 0;
+  background: var(--accent-blue);
+  color: #fff;
+  font-family: var(--font-heading);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.55px;
+  text-transform: uppercase;
+  white-space: nowrap;
+  clip-path: polygon(
+    0 8%,
+    94% 0,
+    100% 50%,
+    94% 100%,
+    0 92%
+  );
+  filter: drop-shadow(0 2px 2px rgba(0, 85, 238, 0.14));
+}
+
+.stat-chip-pill::before,
+.rating-chip-pill::before {
+  content: "";
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #fff;
+  flex-shrink: 0;
+}
+
+.stat-chip-pill::after,
+.rating-chip-pill::after {
+  content: "";
+  position: absolute;
+  right: 8%;
+  top: 10%;
+  height: 80%;
+  width: 1px;
+  background: rgba(255, 255, 255, 0.25);
 }
 
 /* Humanly Generated Review Bubble */

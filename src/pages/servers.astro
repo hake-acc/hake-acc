@@ -408,19 +408,47 @@ const builtServers: BuiltServer[] = [
   }
 
   .server-arch-tag {
-    font-size: 12px;
-    font-weight: 600;
-    color: var(--accent-blue);
-    background: rgba(0, 85, 238, 0.08);
-    border: 1px solid rgba(0, 85, 238, 0.16);
-    padding: 5px 11px;
-    border-radius: 999px;
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 16px 5px 10px;
+    border: 0;
+    background: var(--accent-blue);
+    color: #fff;
+    font-family: var(--font-heading);
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+    white-space: nowrap;
+    clip-path: polygon(
+      0 8%,
+      94% 0,
+      100% 50%,
+      94% 100%,
+      0 92%
+    );
+    filter: drop-shadow(0 2px 2px rgba(0, 85, 238, 0.14));
   }
 
-  :global(body.hake-theme-dark) .server-arch-tag,
-  :global(html.dark-theme) .server-arch-tag {
-    background: rgba(56, 189, 248, 0.12);
-    border-color: rgba(56, 189, 248, 0.24);
+  .server-arch-tag::before {
+    content: "";
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: #fff;
+    flex-shrink: 0;
+  }
+
+  .server-arch-tag::after {
+    content: "";
+    position: absolute;
+    right: 8%;
+    top: 10%;
+    height: 80%;
+    width: 1px;
+    background: rgba(255, 255, 255, 0.25);
   }
 
   .servers-grid {
