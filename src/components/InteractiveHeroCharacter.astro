@@ -139,7 +139,7 @@
   .interactive-character-container {
     position: relative;
     width: 100%;
-    max-width: 600px;
+    max-width: 680px;
     aspect-ratio: 1 / 1;
     border-radius: 28px;
     overflow: visible;
@@ -185,8 +185,14 @@
     border-radius: 28px;
     pointer-events: none;
     opacity: 0;
+    mix-blend-mode: multiply;
     transition: opacity 0.25s cubic-bezier(0.4, 0, 0.2, 1);
     will-change: opacity;
+  }
+
+  :global(.dark-theme) .char-pose-layer,
+  :global(body.hake-theme-dark) .char-pose-layer {
+    mix-blend-mode: normal;
   }
 
   .char-pose-layer.is-active {
