@@ -109,25 +109,30 @@
     ></video>
   </div>
 
-  <!-- Interactive Speech Bubble (State 3 & 4) -->
+  <!-- Interactive Compact Rectangular Chat Box (State 3 & 4) -->
   <div class="char-speech-bubble" id="charSpeechBubble" aria-live="polite" aria-hidden="true">
     <div class="speech-bubble-content">
       <div class="speech-bubble-avatar">
-        <span class="speech-status-dot"></span>
-        <span class="speech-name">hake.</span>
+        <div class="speech-head-left">
+          <img src="/favicon-32x32.png" alt="hake." class="speech-mini-avatar" width="20" height="20" />
+          <span class="speech-name">hake.</span>
+        </div>
+        <span class="speech-online-tag"><span class="speech-status-dot"></span>ONLINE</span>
       </div>
-      <p class="speech-text">
-        Hey! I'm Hake. Wanna know what I can build for your community?
-      </p>
+      <div class="speech-body-wrap">
+        <p class="speech-text">
+          Hey! Want a cleaner Discord server or creator ops setup?
+        </p>
+      </div>
       <div class="speech-actions">
         <a href="#services" class="speech-pill-btn" data-action="services">
-          <span>Explore Services</span>
+          <span>Services</span>
         </a>
         <a href="/experience" class="speech-pill-btn" data-action="cases">
-          <span>Case Studies</span>
+          <span>Cases</span>
         </a>
         <button type="button" class="speech-pill-btn btn-dismiss" id="charDismissBtn" aria-label="Dismiss greeting and return to work">
-          <span>Back to Work</span>
+          <span>Close</span>
         </button>
       </div>
     </div>
@@ -239,18 +244,18 @@
     z-index: 1;
   }
 
-  /* Interactive Speech Bubble */
+  /* Interactive Compact Rectangular Chat Box */
   .char-speech-bubble {
     position: absolute;
-    top: 24px;
+    top: 18px;
     left: 50%;
-    transform: translateX(-50%) translateY(-10px) scale(0.95);
+    transform: translateX(-50%) translateY(-8px) scale(0.96);
     opacity: 0;
     pointer-events: none;
-    transition: opacity 0.3s cubic-bezier(0.16, 1, 0.3, 1), transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    transition: opacity 0.22s ease, transform 0.22s ease;
     z-index: 50;
-    width: max-content;
-    max-width: min(380px, 90vw);
+    width: 268px;
+    max-width: 86vw;
   }
 
   .char-speech-bubble.active {
@@ -260,127 +265,161 @@
   }
 
   .speech-bubble-content {
-    background: rgba(255, 255, 255, 0.96);
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
-    border: 1.5px solid rgba(0, 85, 238, 0.22);
-    border-radius: 20px;
-    padding: 16px 20px;
-    box-shadow: 0 16px 36px -8px rgba(0, 85, 238, 0.2), 0 0 0 1px rgba(255, 255, 255, 0.85);
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 2px;
+    overflow: hidden;
+    box-shadow: 0 12px 28px -6px rgba(15, 23, 42, 0.18), 0 0 0 1px rgba(0, 85, 238, 0.08);
   }
 
   :global(.dark-theme) .speech-bubble-content,
   :global(body.hake-theme-dark) .speech-bubble-content {
-    background: rgba(30, 31, 34, 0.94);
-    border-color: rgba(56, 189, 248, 0.3);
-    box-shadow: 0 16px 36px -8px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(255, 255, 255, 0.08);
+    background: #2b2d31;
+    border-color: #3f4147;
+    box-shadow: 0 14px 32px -6px rgba(0, 0, 0, 0.65);
   }
 
   .speech-bubble-avatar {
     display: flex;
     align-items: center;
-    gap: 8px;
-    margin-bottom: 8px;
+    justify-content: space-between;
+    padding: 8px 12px;
+    border-bottom: 1px solid #e2e8f0;
+    background: #f8fafc;
+  }
+
+  :global(.dark-theme) .speech-bubble-avatar,
+  :global(body.hake-theme-dark) .speech-bubble-avatar {
+    background: #232529;
+    border-bottom-color: #3f4147;
+  }
+
+  .speech-head-left {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+
+  .speech-mini-avatar {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    display: block;
+  }
+
+  .speech-online-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-family: var(--font-heading, Outfit, sans-serif);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    color: #16a34a;
   }
 
   .speech-status-dot {
-    width: 8px;
-    height: 8px;
+    width: 6px;
+    height: 6px;
     border-radius: 50%;
     background: #22c55e;
-    box-shadow: 0 0 8px #22c55e;
   }
 
   .speech-name {
     font-family: var(--font-heading, Outfit, sans-serif);
-    font-size: 0.85rem;
+    font-size: 13px;
     font-weight: 700;
-    color: var(--text-primary, #0f172a);
+    color: #0f172a;
     letter-spacing: -0.01em;
   }
 
   :global(.dark-theme) .speech-name,
   :global(body.hake-theme-dark) .speech-name {
-    color: #f1f5f9;
+    color: #f2f3f5;
+  }
+
+  .speech-body-wrap {
+    padding: 10px 12px;
   }
 
   .speech-text {
-    font-size: 0.94rem;
+    font-size: 12.5px;
     line-height: 1.45;
-    color: var(--text-body, #334155);
-    margin: 0 0 14px 0;
+    color: #334155;
+    margin: 0;
     font-weight: 500;
   }
 
   :global(.dark-theme) .speech-text,
   :global(body.hake-theme-dark) .speech-text {
-    color: #cbd5e1;
+    color: #dbdee1;
   }
 
   .speech-actions {
     display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 12px;
+    border-top: 1px solid #e2e8f0;
+    background: #f8fafc;
+  }
+
+  :global(.dark-theme) .speech-actions,
+  :global(body.hake-theme-dark) .speech-actions {
+    background: #232529;
+    border-top-color: #3f4147;
   }
 
   .speech-pill-btn {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    font-size: 0.82rem;
+    font-family: var(--font-heading, Outfit, sans-serif);
+    font-size: 11px;
     font-weight: 600;
-    padding: 7px 14px;
-    border-radius: 999px;
+    padding: 5px 10px;
+    border-radius: 2px;
     background: #0055ee;
     color: #ffffff;
     text-decoration: none;
     border: none;
     cursor: pointer;
-    transition: transform 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
-  }
-
-  :global(.dark-theme) .speech-pill-btn,
-  :global(body.hake-theme-dark) .speech-pill-btn {
-    background: #0284c7;
-    color: #ffffff;
+    transition: background 0.15s ease, transform 0.12s ease;
   }
 
   .speech-pill-btn:hover {
-    transform: translateY(-1px);
-    box-shadow: 0 4px 12px rgba(0, 85, 238, 0.28);
+    background: #0044cc;
+  }
+
+  .speech-pill-btn:active {
+    transform: scale(0.96);
   }
 
   .speech-pill-btn.btn-dismiss {
-    background: rgba(100, 116, 139, 0.12);
-    color: var(--text-body, #475569);
-  }
-
-  :global(.dark-theme) .speech-pill-btn.btn-dismiss,
-  :global(body.hake-theme-dark) .speech-pill-btn.btn-dismiss {
-    background: rgba(255, 255, 255, 0.08);
-    color: #94a3b8;
+    margin-left: auto;
+    background: #1a1b1d;
+    color: #ffffff;
   }
 
   .speech-pill-btn.btn-dismiss:hover {
-    background: rgba(100, 116, 139, 0.2);
-    box-shadow: none;
+    background: #2b2d31;
   }
 
   .speech-bubble-tail {
     position: absolute;
-    bottom: -8px;
+    bottom: -7px;
     left: 50%;
     transform: translateX(-50%);
     width: 0;
     height: 0;
-    border-left: 8px solid transparent;
-    border-right: 8px solid transparent;
-    border-top: 8px solid rgba(255, 255, 255, 0.96);
+    border-left: 7px solid transparent;
+    border-right: 7px solid transparent;
+    border-top: 7px solid #f8fafc;
   }
 
   :global(.dark-theme) .speech-bubble-tail,
   :global(body.hake-theme-dark) .speech-bubble-tail {
-    border-top-color: rgba(30, 31, 34, 0.94);
+    border-top-color: #232529;
   }
 
   /* Prominent Interactive Prompt Pill */
