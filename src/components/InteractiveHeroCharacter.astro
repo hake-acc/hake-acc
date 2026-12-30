@@ -112,29 +112,7 @@
   <!-- Interactive Compact Rectangular Chat Box (State 3 & 4) -->
   <div class="char-speech-bubble" id="charSpeechBubble" aria-live="polite" aria-hidden="true">
     <div class="speech-bubble-content">
-      <div class="speech-bubble-avatar">
-        <div class="speech-head-left">
-          <img src="/favicon-32x32.png" alt="hake." class="speech-mini-avatar" width="20" height="20" />
-          <span class="speech-name">hake.</span>
-        </div>
-        <span class="speech-online-tag"><span class="speech-status-dot"></span>ONLINE</span>
-      </div>
-      <div class="speech-body-wrap">
-        <p class="speech-text">
-          Hey! Want a cleaner Discord server or creator ops setup?
-        </p>
-      </div>
-      <div class="speech-actions">
-        <a href="#services" class="speech-pill-btn" data-action="services">
-          <span>Services</span>
-        </a>
-        <a href="/experience" class="speech-pill-btn" data-action="cases">
-          <span>Cases</span>
-        </a>
-        <button type="button" class="speech-pill-btn btn-dismiss" id="charDismissBtn" aria-label="Dismiss greeting and return to work">
-          <span>Close</span>
-        </button>
-      </div>
+      <p class="speech-text">hi, I'm Hake</p>
     </div>
     <div class="speech-bubble-tail"></div>
   </div>
@@ -247,15 +225,15 @@
   /* Interactive Compact Rectangular Chat Box */
   .char-speech-bubble {
     position: absolute;
-    top: 18px;
+    top: 28px;
     left: 50%;
-    transform: translateX(-50%) translateY(-8px) scale(0.96);
+    transform: translateX(-50%) translateY(-6px) scale(0.96);
     opacity: 0;
     pointer-events: none;
-    transition: opacity 0.22s ease, transform 0.22s ease;
+    transition: opacity 0.2s ease, transform 0.2s ease;
     z-index: 50;
-    width: 268px;
-    max-width: 86vw;
+    width: max-content;
+    max-width: 220px;
   }
 
   .char-speech-bubble.active {
@@ -268,158 +246,47 @@
     background: #ffffff;
     border: 1px solid #cbd5e1;
     border-radius: 2px;
-    overflow: hidden;
-    box-shadow: 0 12px 28px -6px rgba(15, 23, 42, 0.18), 0 0 0 1px rgba(0, 85, 238, 0.08);
+    padding: 8px 14px;
+    box-shadow: 0 8px 20px -4px rgba(15, 23, 42, 0.16);
   }
 
   :global(.dark-theme) .speech-bubble-content,
   :global(body.hake-theme-dark) .speech-bubble-content {
     background: #2b2d31;
     border-color: #3f4147;
-    box-shadow: 0 14px 32px -6px rgba(0, 0, 0, 0.65);
-  }
-
-  .speech-bubble-avatar {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 8px 12px;
-    border-bottom: 1px solid #e2e8f0;
-    background: #f8fafc;
-  }
-
-  :global(.dark-theme) .speech-bubble-avatar,
-  :global(body.hake-theme-dark) .speech-bubble-avatar {
-    background: #232529;
-    border-bottom-color: #3f4147;
-  }
-
-  .speech-head-left {
-    display: flex;
-    align-items: center;
-    gap: 7px;
-  }
-
-  .speech-mini-avatar {
-    width: 20px;
-    height: 20px;
-    border-radius: 50%;
-    display: block;
-  }
-
-  .speech-online-tag {
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-    font-family: var(--font-heading, Outfit, sans-serif);
-    font-size: 10px;
-    font-weight: 700;
-    letter-spacing: 0.06em;
-    color: #16a34a;
-  }
-
-  .speech-status-dot {
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background: #22c55e;
-  }
-
-  .speech-name {
-    font-family: var(--font-heading, Outfit, sans-serif);
-    font-size: 13px;
-    font-weight: 700;
-    color: #0f172a;
-    letter-spacing: -0.01em;
-  }
-
-  :global(.dark-theme) .speech-name,
-  :global(body.hake-theme-dark) .speech-name {
-    color: #f2f3f5;
-  }
-
-  .speech-body-wrap {
-    padding: 10px 12px;
+    box-shadow: 0 10px 24px -4px rgba(0, 0, 0, 0.6);
   }
 
   .speech-text {
-    font-size: 12.5px;
-    line-height: 1.45;
-    color: #334155;
+    font-family: var(--font-heading, Outfit, sans-serif);
+    font-size: 13px;
+    line-height: 1.3;
+    color: #0f172a;
     margin: 0;
-    font-weight: 500;
+    font-weight: 600;
+    white-space: nowrap;
   }
 
   :global(.dark-theme) .speech-text,
   :global(body.hake-theme-dark) .speech-text {
-    color: #dbdee1;
-  }
-
-  .speech-actions {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    padding: 8px 12px;
-    border-top: 1px solid #e2e8f0;
-    background: #f8fafc;
-  }
-
-  :global(.dark-theme) .speech-actions,
-  :global(body.hake-theme-dark) .speech-actions {
-    background: #232529;
-    border-top-color: #3f4147;
-  }
-
-  .speech-pill-btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    font-family: var(--font-heading, Outfit, sans-serif);
-    font-size: 11px;
-    font-weight: 600;
-    padding: 5px 10px;
-    border-radius: 2px;
-    background: #0055ee;
-    color: #ffffff;
-    text-decoration: none;
-    border: none;
-    cursor: pointer;
-    transition: background 0.15s ease, transform 0.12s ease;
-  }
-
-  .speech-pill-btn:hover {
-    background: #0044cc;
-  }
-
-  .speech-pill-btn:active {
-    transform: scale(0.96);
-  }
-
-  .speech-pill-btn.btn-dismiss {
-    margin-left: auto;
-    background: #1a1b1d;
-    color: #ffffff;
-  }
-
-  .speech-pill-btn.btn-dismiss:hover {
-    background: #2b2d31;
+    color: #f2f3f5;
   }
 
   .speech-bubble-tail {
     position: absolute;
-    bottom: -7px;
+    bottom: -6px;
     left: 50%;
     transform: translateX(-50%);
     width: 0;
     height: 0;
-    border-left: 7px solid transparent;
-    border-right: 7px solid transparent;
-    border-top: 7px solid #f8fafc;
+    border-left: 6px solid transparent;
+    border-right: 6px solid transparent;
+    border-top: 6px solid #ffffff;
   }
 
   :global(.dark-theme) .speech-bubble-tail,
   :global(body.hake-theme-dark) .speech-bubble-tail {
-    border-top-color: #232529;
+    border-top-color: #2b2d31;
   }
 
   /* Prominent Interactive Prompt Pill */
