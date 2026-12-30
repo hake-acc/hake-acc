@@ -2,7 +2,41 @@
 // src/pages/servers.astro - Discord Servers Built & Managed Showcase
 import HakeLayout from "@/layouts/HakeLayout.astro";
 
-const builtServers = [
+interface BuiltServer {
+  name: string;
+  icon: string;
+  members: string;
+  online?: string;
+  role: string;
+  description?: string;
+  highlights: string[];
+  discordUrl?: string;
+  youtubeUrl?: string;
+}
+
+const builtServers: BuiltServer[] = [
+  {
+    name: "ArpanGamzO",
+    icon: "/servers/arpangamzo.webp",
+    members: "8.2K+ Members",
+    online: "239 Online",
+    role: "Minecraft Launchers, Events & Giveaways",
+    description: "Official ArpanGamzO community hub helping players with Minecraft launchers, gaming nights, giveaways, and creator events.",
+    highlights: ["Discord Onboarding", "Server Guide", "AutoMod & Verification", "Gaming Nights"],
+    discordUrl: "https://discord.gg/NAXCAtXsza",
+    youtubeUrl: "https://youtube.com/@arpangamzo_official?si=xtwSqSXOWGjZKe9B",
+  },
+  {
+    name: "SKY NATION",
+    icon: "/servers/sky-nation.webp",
+    members: "5.3K+ Members",
+    online: "337 Online",
+    role: "Sky Plays • PojavLauncher & FPS Modpacks",
+    description: "Official community server of YouTuber Sky Plays — the premier hub for PojavLauncher & Android Minecraft optimization, FPS modpacks, touch controls & texture packs.",
+    highlights: ["Discord Onboarding", "Server Guide", "AutoMod", "FPS & Modpacks Hub"],
+    discordUrl: "https://discord.gg/3AR7HmxsBf",
+    youtubeUrl: "https://youtube.com/@oneskyplayz?si=z-opykPHHVZfbFEA",
+  },
   {
     name: "Upper Gaming",
     icon: "/creators/upper-gaming.webp",
@@ -42,14 +76,6 @@ const builtServers = [
     role: "Creator Community Hub",
     highlights: ["Clean Channel Hierarchy", "Announcement Alerts", "Mod Workflows"],
     youtubeUrl: "https://youtube.com/@alexadixdofficial?si=aLvcFWUEtfCFZa3n",
-  },
-  {
-    name: "Arpan GamzO",
-    icon: "/creators/arpan-gamzo.webp",
-    members: "8.5K+ Members",
-    role: "Creator Alerts & Events",
-    highlights: ["Upload Ping System", "Event Automation", "Reaction Roles"],
-    youtubeUrl: "https://youtube.com/@arpangamzo_official?si=xtwSqSXOWGjZKe9B",
   },
   {
     name: "Avneesh Gamer",
@@ -204,8 +230,17 @@ const builtServers = [
                 <h3 class="server-card-title">{server.name}</h3>
                 <span class="server-card-role">{server.role}</span>
               </div>
-              <span class="server-member-pill">{server.members}</span>
+              <div style="text-align: right;">
+                <span class="server-member-pill">{server.members}</span>
+                {server.online && <div style="font-size: 11px; color: var(--text-muted);">{server.online}</div>}
+              </div>
             </div>
+
+            {server.description && (
+              <p style="font-size: 13px; color: var(--text-muted); line-height: 1.55;">
+                {server.description}
+              </p>
+            )}
 
             <div class="server-card-highlights">
               {server.highlights.map((item) => (
@@ -213,16 +248,30 @@ const builtServers = [
               ))}
             </div>
 
-            <div class="server-card-footer">
-              <a
-                href={server.youtubeUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                class="case-channel-btn"
-              >
-                <span>Creator Channel</span>
-                <span style="color: var(--accent-blue);">↗</span>
-              </a>
+            <div class="server-card-footer" style="gap: 10px;">
+              {server.discordUrl && (
+                <a
+                  href={server.discordUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="case-channel-btn"
+                  style="background: var(--accent-blue); color: #fff; border-color: var(--accent-blue);"
+                >
+                  <span>Join Server</span>
+                  <span>↗</span>
+                </a>
+              )}
+              {server.youtubeUrl && (
+                <a
+                  href={server.youtubeUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="case-channel-btn"
+                >
+                  <span>Creator Channel</span>
+                  <span style="color: var(--accent-blue);">↗</span>
+                </a>
+              )}
             </div>
           </article>
         ))}
