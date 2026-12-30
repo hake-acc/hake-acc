@@ -7,7 +7,7 @@ import '../styles/hake-theme.css';
 interface Props {
   title?: string;
   description?: string;
-  activePage?: "home" | "services" | "experience" | "about" | "contact";
+  activePage?: "home" | "services" | "experience" | "servers" | "about" | "contact";
 }
 
 const {
@@ -84,6 +84,7 @@ const {
             <a href="/" class={`nav-item ${activePage === "home" ? "active" : ""}`}>Home</a>
             <a href="/services" class={`nav-item ${activePage === "services" ? "active" : ""}`}>Services</a>
             <a href="/experience" class={`nav-item ${activePage === "experience" ? "active" : ""}`}>Case Studies</a>
+            <a href="/servers" class={`nav-item ${activePage === "servers" ? "active" : ""}`}>Servers</a>
             <a href="/about" class={`nav-item ${activePage === "about" ? "active" : ""}`}>About</a>
             <a href="/contact" class={`nav-item ${activePage === "contact" ? "active" : ""}`}>Contact</a>
           </nav>
@@ -224,6 +225,7 @@ const {
                 <li><a href="/" class="footer-link">Home</a></li>
                 <li><a href="/services" class="footer-link">Services</a></li>
                 <li><a href="/experience" class="footer-link">Case Studies</a></li>
+                <li><a href="/servers" class="footer-link">Discord Servers</a></li>
                 <li><a href="/about" class="footer-link">About Hake</a></li>
                 <li><a href="/contact" class="footer-link">Contact</a></li>
               </ul>
@@ -317,6 +319,10 @@ const {
         </a>
         <a href="/experience" class={`drawer-nav-item ${activePage === "experience" ? "active" : ""}`}>
           <span>Case Studies</span>
+          <span class="drawer-arrow">&rarr;</span>
+        </a>
+        <a href="/servers" class={`drawer-nav-item ${activePage === "servers" ? "active" : ""}`}>
+          <span>Discord Servers</span>
           <span class="drawer-arrow">&rarr;</span>
         </a>
         <a href="/about" class={`drawer-nav-item ${activePage === "about" ? "active" : ""}`}>

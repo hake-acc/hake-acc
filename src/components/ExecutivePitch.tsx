@@ -24,6 +24,8 @@ const clientChannels = [
   { name: "Arpan GamzO", url: "https://youtube.com/@arpangamzo_official?si=xtwSqSXOWGjZKe9B", tag: "Gaming & Community" },
   { name: "Avneesh Gamer", url: "https://youtube.com/@avneeshgaming?si=A7pBBA-y4xTD8Op1", tag: "6.49K Subs • Minecraft & Pojav" },
   { name: "Anant Gamerz", url: "https://youtube.com/@anantgamerz01?si=PmwptQEr8gjL43YA", tag: "11.4K Subs • Minecraft, Mods & PvP" },
+  { name: "Also UG", url: "https://youtube.com/@also_ug?si=DsnUW0WSVlI_OPUq", tag: "54.1K Subs • Gaming & Mods" },
+  { name: "UG Extras", url: "https://youtube.com/@ugextraz?si=asdMd8XwEJFwNQbG", tag: "8.78K Subs • Bonus Channel" },
 ];
 
 export default function ExecutivePitch() {
