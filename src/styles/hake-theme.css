@@ -771,6 +771,20 @@
   .creators-avatar-list {
     display: flex;
     align-items: center;
+    flex-wrap: wrap;
+    row-gap: 8px;
+    max-width: 100%;
+  }
+
+  @media (max-width: 767px) {
+    .creators-avatar-list {
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .creators-avatar-list .creator-avatar {
+      margin-right: 0;
+    }
   }
 
   .creator-avatar {
@@ -4278,7 +4292,7 @@ html.dark-theme body .case-channel-btn:hover {
   position: relative;
   display: flex;
   flex-direction: column;
-  background-color: var(--bg-page);
+  background-color: transparent;
 }
 
 /* Disable root crossfade so only main-content executes the Codrops transition */
