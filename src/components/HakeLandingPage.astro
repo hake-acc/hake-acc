@@ -1433,7 +1433,7 @@ import '../styles/hake-theme.css';
     transition: background-color 0.3s ease, color 0.3s ease;
   }
 
-  /* Responsive Viewport Wrapper */
+  /* Responsive Viewport Wrapper with Smooth Light/Dark Background Crossfade */
   .hake-viewport-wrapper {
     display: flex;
     justify-content: center;
@@ -1441,37 +1441,65 @@ import '../styles/hake-theme.css';
     min-height: 100vh;
     padding: 32px 24px;
     background-color: var(--bg-viewport);
-    background-image: url('/assets/site-bg-light.webp');
-    background-size: cover;
-    background-position: center;
-    background-attachment: fixed;
     position: relative;
+    isolation: isolate;
+    transition: background-color 0.55s cubic-bezier(0.22, 1, 0.36, 1);
   }
 
-  body.hake-theme-dark .hake-viewport-wrapper,
-  html.dark-theme body .hake-viewport-wrapper {
+  .hake-viewport-wrapper::before,
+  .hake-viewport-wrapper::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background-size: cover;
+    background-position: center;
+    pointer-events: none;
+    transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .hake-viewport-wrapper::before {
+    background-image: url('/assets/site-bg-light.webp');
+    opacity: 1;
+  }
+
+  .hake-viewport-wrapper::after {
     background-image: url('/assets/site-bg-dark.webp');
+    opacity: 0;
+  }
+
+  body.hake-theme-dark .hake-viewport-wrapper::before,
+  html.dark-theme body .hake-viewport-wrapper::before {
+    opacity: 0;
+  }
+
+  body.hake-theme-dark .hake-viewport-wrapper::after,
+  html.dark-theme body .hake-viewport-wrapper::after {
+    opacity: 1;
   }
 
   /* Main Container Frame */
   .hake-page-container {
     width: 100%;
     max-width: 1280px;
-    background-color: rgba(255, 255, 255, 0.92);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    border: 1px solid rgba(255, 255, 255, 0.7);
+    background-color: rgba(255, 255, 255, 0.90);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(255, 255, 255, 0.72);
     border-radius: 24px;
-    box-shadow: var(--shadow-soft);
+    box-shadow: var(--shadow-soft), 0 0 60px rgba(0, 85, 238, 0.06);
     position: relative;
     overflow: hidden;
-    transition: background-color 0.3s ease, box-shadow 0.3s ease;
+    transition: background-color 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+                border-color 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+                box-shadow 0.55s cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   body.hake-theme-dark .hake-page-container,
   html.dark-theme body .hake-page-container {
-    background-color: rgba(49, 51, 56, 0.90);
+    background-color: rgba(49, 51, 56, 0.88);
     border-color: rgba(255, 255, 255, 0.08);
+    box-shadow: var(--shadow-soft), 0 0 70px rgba(0, 0, 0, 0.45);
   }
 
   /* Faint Background Geometry Decor */
