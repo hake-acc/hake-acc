@@ -1478,28 +1478,23 @@ import '../styles/hake-theme.css';
     opacity: 1;
   }
 
-  /* Main Container Frame */
+  /* Main Container Frame (transparent so custom bg is part of the page) */
   .hake-page-container {
     width: 100%;
     max-width: 1280px;
-    background-color: rgba(255, 255, 255, 0.58);
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
-    border: 1px solid rgba(255, 255, 255, 0.78);
-    border-radius: 24px;
-    box-shadow: var(--shadow-soft), 0 0 60px rgba(0, 85, 238, 0.08);
+    background-color: transparent;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
     position: relative;
     overflow: hidden;
-    transition: background-color 0.55s cubic-bezier(0.22, 1, 0.36, 1),
-                border-color 0.55s cubic-bezier(0.22, 1, 0.36, 1),
-                box-shadow 0.55s cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   body.hake-theme-dark .hake-page-container,
   html.dark-theme body .hake-page-container {
-    background-color: rgba(34, 36, 40, 0.62);
-    border-color: rgba(255, 255, 255, 0.10);
-    box-shadow: var(--shadow-soft), 0 0 70px rgba(0, 0, 0, 0.45);
+    background-color: transparent;
+    border-color: transparent;
+    box-shadow: none;
   }
 
   /* Faint Background Geometry Decor */
