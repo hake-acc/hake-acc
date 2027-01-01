@@ -31,7 +31,7 @@
       decoding="async"
     />
     <img
-      src="/assets/character_states/pose_wave.png?v=3"
+      src="/assets/character_states/pose_wave.png?v=4"
       alt="Hake waving hello"
       class="char-pose-layer is-hidden"
       id="poseWave"
@@ -41,7 +41,7 @@
       decoding="async"
     />
     <img
-      src="/assets/character_states/pose_listen.png?v=3"
+      src="/assets/character_states/pose_listen.png?v=4"
       alt="Hake listening attentively"
       class="char-pose-layer is-hidden"
       id="poseListen"
@@ -52,50 +52,8 @@
     />
   </div>
 
-  <!-- 5-State Dedicated Preloaded Video Track Stage (typing uses clean pose_typing.png) -->
-  <div class="video-buffer-stage" id="videoBufferStage" aria-hidden="true">
-    <!-- State 2: Transition Typing to Wave -->
-    <video
-      id="vidTransWave"
-      class="char-video-track is-hidden"
-      muted
-      playsinline
-      preload="metadata"
-      src="/assets/character_states/clip_2_typing_to_wave.mp4"
-    ></video>
-
-    <!-- State 3: Waving Greeting -->
-    <video
-      id="vidWaving"
-      class="char-video-track is-hidden"
-      muted
-      loop
-      playsinline
-      preload="metadata"
-      src="/assets/character_states/clip_3_waving_speech.mp4"
-    ></video>
-
-    <!-- State 4: Listening Wait -->
-    <video
-      id="vidListening"
-      class="char-video-track is-hidden"
-      muted
-      loop
-      playsinline
-      preload="metadata"
-      src="/assets/character_states/clip_4_listening_wait.mp4"
-    ></video>
-
-    <!-- State 5: Transition Listening to Typing -->
-    <video
-      id="vidTransTyping"
-      class="char-video-track is-hidden"
-      muted
-      playsinline
-      preload="metadata"
-      src="/assets/character_states/clip_5_listen_to_typing.mp4"
-    ></video>
-  </div>
+  <!-- Transparent PNG Pose Engine (no starry mp4 overlays) -->
+  <div class="video-buffer-stage" id="videoBufferStage" aria-hidden="true"></div>
 
   <!-- Interactive Compact Rectangular Chat Box (State 3 & 4) -->
   <div class="char-speech-bubble" id="charSpeechBubble" aria-live="polite" aria-hidden="true">
