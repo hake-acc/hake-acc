@@ -21,7 +21,7 @@
   <!-- Master Illustrated Pose Matrix (Hardware-accelerated, 100% consistent foundation) -->
   <div class="char-pose-stage" id="charPoseStage" aria-hidden="true">
     <img
-      src="/assets/character_states/pose_typing.png?v=2"
+      src="/assets/character_states/pose_typing.png?v=3"
       alt="Hake typing at laptop"
       class="char-pose-layer is-active"
       id="poseTyping"
@@ -31,7 +31,7 @@
       decoding="async"
     />
     <img
-      src="/assets/character_states/pose_wave.png"
+      src="/assets/character_states/pose_wave.png?v=3"
       alt="Hake waving hello"
       class="char-pose-layer is-hidden"
       id="poseWave"
@@ -41,7 +41,7 @@
       decoding="async"
     />
     <img
-      src="/assets/character_states/pose_listen.png"
+      src="/assets/character_states/pose_listen.png?v=3"
       alt="Hake listening attentively"
       class="char-pose-layer is-hidden"
       id="poseListen"
@@ -135,14 +135,13 @@
     outline-offset: 4px;
   }
 
-  /* Master Pose Image Layers (Hardware-accelerated fallback) */
+  /* Master Pose Image Layers (Transparent PNGs, no background shell) */
   .char-pose-stage {
     position: absolute;
     inset: 0;
     width: 100%;
     height: 100%;
-    border-radius: 28px;
-    overflow: hidden;
+    overflow: visible;
     z-index: 1;
     pointer-events: none;
   }
@@ -153,17 +152,10 @@
     width: 100%;
     height: 100%;
     object-fit: contain;
-    border-radius: 28px;
     pointer-events: none;
     opacity: 0;
-    mix-blend-mode: multiply;
     transition: opacity 0.25s cubic-bezier(0.4, 0, 0.2, 1);
     will-change: opacity;
-  }
-
-  :global(.dark-theme) .char-pose-layer,
-  :global(body.hake-theme-dark) .char-pose-layer {
-    mix-blend-mode: normal;
   }
 
   .char-pose-layer.is-active {
