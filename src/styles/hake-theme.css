@@ -117,6 +117,16 @@
     opacity: 1;
   }
 
+  @media (max-width: 768px) {
+    .hake-viewport-wrapper::before {
+      background-image: url('/assets/site-bg-mobile-light.webp');
+    }
+
+    .hake-viewport-wrapper::after {
+      background-image: url('/assets/site-bg-mobile-dark.webp');
+    }
+  }
+
   /* Main Container Frame (transparent so custom bg is part of the page) */
   .hake-page-container {
     width: 100%;
