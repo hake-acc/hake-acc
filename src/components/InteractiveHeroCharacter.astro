@@ -61,8 +61,43 @@
     <div class="desk-horizon-line" aria-hidden="true"></div>
   </div>
 
-  <!-- Transparent PNG Pose Engine (no starry mp4 overlays) -->
-  <div class="video-buffer-stage" id="videoBufferStage" aria-hidden="true"></div>
+  <!-- Veo 3 Flow MP4 Clips (1:1 square, Play/Pause enabled) -->
+  <div class="video-buffer-stage" id="videoBufferStage" aria-hidden="true">
+    <video
+      id="vidFlowWave"
+      class="char-video-track is-hidden"
+      muted
+      playsinline
+      preload="metadata"
+      src="/assets/character_states/flow_wave.mp4"
+    ></video>
+    <video
+      id="vidFlowCoffee"
+      class="char-video-track is-hidden"
+      muted
+      playsinline
+      preload="metadata"
+      src="/assets/character_states/flow_coffee.mp4"
+    ></video>
+    <video
+      id="vidFlowHeadphones"
+      class="char-video-track is-hidden"
+      muted
+      playsinline
+      preload="metadata"
+      src="/assets/character_states/flow_headphones.mp4"
+    ></video>
+  </div>
+
+  <!-- Play / Pause Control for Active Video -->
+  <button
+    type="button"
+    class="char-play-pause-btn is-hidden"
+    id="charPlayPauseBtn"
+    aria-label="Pause or play animation"
+  >
+    <span id="charPlayPauseLabel">Pause</span>
+  </button>
 
   <!-- Interactive Compact Rectangular Chat Box (State 3 & 4) -->
   <div class="char-speech-bubble" id="charSpeechBubble" aria-live="polite" aria-hidden="true">
@@ -192,6 +227,41 @@
   :global(.dark-theme) .char-video-track,
   :global(body.hake-theme-dark) .char-video-track {
     mix-blend-mode: normal;
+  }
+
+  /* Play / Pause Button */
+  .char-play-pause-btn {
+    position: absolute;
+    bottom: 12%;
+    right: 6%;
+    z-index: 60;
+    padding: 5px 12px;
+    border-radius: 2px;
+    border: 1px solid #cbd5e1;
+    background: #1a1b1d;
+    color: #ffffff;
+    font-family: var(--font-heading, Outfit, sans-serif);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    cursor: pointer;
+    box-shadow: 0 6px 14px rgba(15, 23, 42, 0.18);
+    transition: opacity 0.2s ease, background 0.15s ease, transform 0.12s ease;
+  }
+
+  .char-play-pause-btn:hover {
+    background: #0055ee;
+    border-color: #0055ee;
+  }
+
+  .char-play-pause-btn:active {
+    transform: scale(0.95);
+  }
+
+  .char-play-pause-btn.is-hidden {
+    opacity: 0;
+    pointer-events: none;
   }
 
   .char-video-track.is-active {
@@ -424,12 +494,13 @@
       this.poses.hp_pre3 = document.getElementById('poseHpPre3');
       this.poses.headphones = document.getElementById('poseHeadphones');
 
-      // Videos
-      this.videos.typing = document.getElementById('vidTyping');
-      this.videos.transition_wave = document.getElementById('vidTransWave');
-      this.videos.waving = document.getElementById('vidWaving');
-      this.videos.listening = document.getElementById('vidListening');
-      this.videos.transition_typing = document.getElementById('vidTransTyping');
+      // Videos (Veo 3 Flow MP4s)
+      this.videos.wave = document.getElementById('vidFlowWave');
+      this.videos.coffee_sip = document.getElementById('vidFlowCoffee');
+      this.videos.headphones = document.getElementById('vidFlowHeadphones');
+      this.playPauseBtn = document.getElementById('charPlayPauseBtn');
+      this.playPauseLabel = document.getElementById('charPlayPauseLabel');
+      this.activeVideo = null;
 
       this.bubble = document.getElementById('charSpeechBubble');
       this.triggerBtn = document.getElementById('charInteractBtn');
@@ -441,59 +512,35 @@
 
       window.__hakeCharMachine = this;
 
-      // Configure video tracks
       Object.values(this.videos).forEach((v) => {
-        if (v) {
-          v.muted = true;
-          v.playsInline = true;
-        }
+        if (!v) return;
+        v.muted = true;
+        v.playsInline = true;
+        v.onended = () => {
+          if (this.activeVideo === v) {
+            this.transitionToTyping();
+          }
+        };
       });
-      if (this.videos.typing) this.videos.typing.loop = true;
-      if (this.videos.waving) this.videos.waving.loop = true;
-      if (this.videos.listening) this.videos.listening.loop = true;
 
-      // Start base typing video
-      if (this.videos.typing) {
-        this.videos.typing.play().catch(() => {
-          const startOnTouch = () => {
-            this.videos.typing?.play().catch(() => {});
-            window.removeEventListener('pointerdown', startOnTouch);
-          };
-          window.addEventListener('pointerdown', startOnTouch, { once: true });
+      if (this.playPauseBtn) {
+        this.playPauseBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          if (!this.activeVideo) return;
+          if (this.activeVideo.paused) {
+            this.activeVideo.play().catch(() => {});
+            if (this.playPauseLabel) this.playPauseLabel.textContent = 'Pause';
+          } else {
+            this.activeVideo.pause();
+            if (this.playPauseLabel) this.playPauseLabel.textContent = 'Play';
+          }
         });
-      }
-
-      // Transition Wave ended -> Switch to Waving Greeting
-      if (this.videos.transition_wave) {
-        this.videos.transition_wave.onended = () => {
-          if (this.currentState === 'transition_wave') {
-            this.clearAllTimers();
-            this.showSpeechBubble();
-            this.switchTo('waving');
-          }
-        };
-      }
-
-      // Transition Typing ended -> Return to Base Typing
-      if (this.videos.transition_typing) {
-        this.videos.transition_typing.onended = () => {
-          if (this.currentState === 'transition_typing') {
-            this.clearWatchdog();
-            this.hideSpeechBubble();
-            this.switchTo('typing');
-            setTimeout(() => {
-              if (this.currentState === 'typing' && this.triggerBtn) {
-                this.triggerBtn.style.opacity = '1';
-              }
-            }, 600);
-          }
-        };
       }
 
       // User click triggers state machine
       this.container.addEventListener('click', (e) => {
         const target = e.target;
-        if (target && target.closest && target.closest('.speech-pill-btn')) return;
+        if (target && target.closest && (target.closest('.speech-pill-btn') || target.closest('#charPlayPauseBtn'))) return;
         this.handleUserClick();
       });
 
@@ -537,26 +584,50 @@
 
       if (phaseIdx === 1) {
         this.setSpeechText("hi, I'm Hake");
-        this.playPrePhases(['wave'], 'wave', () => {
-          this.showSpeechBubble();
-          this.waveLoopTimeout = window.setTimeout(() => {
-            this.setPoseActive('listen');
-            this.startWaitTimer();
-          }, 1600);
-        });
+        this.playFlowPhase('wave');
       } else if (phaseIdx === 2) {
         this.setSpeechText('coffee break ☕');
-        this.playPrePhases(['coffee_pre1', 'coffee_pre2', 'coffee_pre3'], 'coffee_sip', () => {
-          this.showSpeechBubble();
-          this.startWaitTimer();
-        });
+        this.playFlowPhase('coffee_sip');
       } else {
         this.setSpeechText('locked in 🎧');
-        this.playPrePhases(['hp_pre1', 'hp_pre2', 'hp_pre3'], 'headphones', () => {
-          this.showSpeechBubble();
-          this.startWaitTimer();
-        });
+        this.playFlowPhase('headphones');
       }
+    }
+
+    playFlowPhase(phaseKey) {
+      const vid = this.videos[phaseKey];
+      this.showSpeechBubble();
+      if (!vid) {
+        this.setPoseActive(phaseKey);
+        return;
+      }
+
+      Object.values(this.videos).forEach((v) => {
+        if (!v) return;
+        if (v === vid) {
+          v.currentTime = 0;
+          v.className = 'char-video-track is-active';
+          v.play().catch(() => {});
+        } else {
+          v.className = 'char-video-track is-hidden';
+          v.pause();
+        }
+      });
+
+      this.activeVideo = vid;
+      this.currentState = phaseKey;
+      if (this.playPauseBtn) this.playPauseBtn.classList.remove('is-hidden');
+      if (this.playPauseLabel) this.playPauseLabel.textContent = 'Pause';
+    }
+
+    stopAllFlowVideos() {
+      Object.values(this.videos).forEach((v) => {
+        if (!v) return;
+        v.className = 'char-video-track is-hidden';
+        v.pause();
+      });
+      this.activeVideo = null;
+      if (this.playPauseBtn) this.playPauseBtn.classList.add('is-hidden');
     }
 
     setSpeechText(msg) {
@@ -672,8 +743,10 @@
     transitionToTyping() {
       if (this.currentState === 'typing') return;
       this.clearAllTimers();
+      this.stopAllFlowVideos();
       this.hideSpeechBubble();
-      this.switchTo('transition_typing');
+      this.currentState = 'typing';
+      this.setPoseActive('typing');
     }
 
     showSpeechBubble() {
